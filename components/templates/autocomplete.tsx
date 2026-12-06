@@ -73,10 +73,12 @@ export default function AutocompleteInput({
   }, [value]);
 
   useEffect(() => {
-    if (selectedValueRef.current) {
+    if (selectedValueRef.current === query) {
       selectedValueRef.current = null;
       return;
     }
+
+    selectedValueRef.current = null;
 
     const delayDebounceFn = setTimeout(async () => {
       if (query.trim().length >= 1) {
@@ -134,7 +136,6 @@ export default function AutocompleteInput({
 
     if (selectedValueRef.current) {
       onBlur?.(selectedValueRef.current);
-      selectedValueRef.current = null;
       return;
     }
 

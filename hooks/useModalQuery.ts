@@ -14,11 +14,19 @@ export type ModalName =
   | "sortCategories"
   | "sortItems"
   | "editTags"
-  | "recipeOverview";
+  | "recipeOverview"
+  | "addMeal"
+  | "editMeal";
 
 export type ModalParams = Record<string, string | number | null | undefined>;
 
-const contextParamNames = ["recipeId", "itemId"] as const;
+const contextParamNames = [
+  "recipeId",
+  "itemId",
+  "mealId",
+  "startDate",
+  "endDate",
+] as const;
 
 export function useModalQuery() {
   const router = useRouter();

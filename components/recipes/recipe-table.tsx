@@ -21,6 +21,7 @@ import {
 import { MainFilterBar } from "@/components/recipes/filter-bar";
 
 import {
+  HouseIcon,
   InfoIcon,
   NotepadTextIcon,
   SaladIcon,
@@ -31,18 +32,7 @@ import { useModalQuery } from "@/hooks/useModalQuery";
 import { RecipeOverview } from "./popups/overview";
 import Image from "next/image";
 import { rogueScript } from "@/app/ui/fonts";
-
-const normaliseRecipes = (recipesData: any[]): Recipe[] =>
-  recipesData.map((recipe) => ({
-    ...recipe,
-    ingredients: (recipe.ingredients ?? []).map((ingredient: any) => ({
-      ...ingredient,
-      item: {
-        ...ingredient.item,
-        type: ingredient.item?.type ?? "ingredient",
-      },
-    })),
-  })) as Recipe[];
+import { normaliseRecipes } from "@/lib/recipes";
 
 export const RecipeTable = () => {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -96,6 +86,10 @@ export const RecipeTable = () => {
   }, [refreshRecipes]);
 
   const handleDelete = async (recipeId: number) => {
+    const confirmDialog =
+      "Are you sure?\n\nDeleting this recipe will remove any references in the shopping list or meal planner";
+
+    if (!confirm(confirmDialog)) return;
     await deleteRecipe(recipeId);
     refreshRecipes();
   };
@@ -133,10 +127,10 @@ export const RecipeTable = () => {
           Add Recipe
         </button>
         <Link
-          href="/list"
-          className="bg-blue-500 hover:bg-blue-700 active:bg-blue-800 text-white font-bold py-2 px-4 rounded border border-blue-600 shadow-sm"
+          href="/"
+          className="bg-blue-500 hover:bg-blue-700 active:bg-blue-800 text-white font-bold p-2 rounded border border-blue-600 shadow-sm"
         >
-          Shopping List
+          <HouseIcon />
         </Link>
       </div>
 
