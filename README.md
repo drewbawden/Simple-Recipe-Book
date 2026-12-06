@@ -14,10 +14,12 @@
 
 ### Docker
 
-`git clone https://github.com/drewbawden/Simple-Recipe-Book.git`
+Download:
+- [docker-compose.yml](docker-compose.yml)
+- [.env.example](.env.example)
 
-`cd Simple-Recipe-Book`
+Rename `.env.example` to `.env`
 
-Rename `.env.example` to `.env` and edit the password where is says `change-me`
+Edit the newly renamed `.env`, replacing both instances of `change-me` with a new, random database password
 
-`docker compose up --build -d`
+Run `docker compose up -d`
