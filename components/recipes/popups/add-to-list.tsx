@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Form from "next/form";
 import { addRecipeToShoppingList } from "@/actions/shopping-lists";
-import { redirect, RedirectType } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Recipe } from "@/types/recipe";
 import { SubmitButton } from "@/components/templates/submit-button";
 import { MultiplierPicker } from "../ingredient-multiplier";
@@ -17,6 +17,7 @@ export const AddToShoppingListPopup = ({
   recipe,
   onAdded,
 }: AddToShoppingListPopupProps) => {
+  const router = useRouter();
   const ingredients = recipe.ingredients;
 
   const [selectedIngredientIds, setSelectedIngredientIds] = useState(
@@ -64,11 +65,12 @@ export const AddToShoppingListPopup = ({
   };
 
   async function handleAdd(formData: FormData) {
-    const continueToList = formData.get("continueToList");
+    const continueToList = formData.get("continueToList") === "on";
     await addRecipeToShoppingList(formData);
     await onAdded?.();
     if (continueToList) {
-      redirect("/list", RedirectType.push);
+      router.push("/list");
+      return;
     }
     closePopup();
   }
