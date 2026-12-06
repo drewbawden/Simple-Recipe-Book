@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 
   SRB-Postgres:
-    image: postgres
+    image: postgres:18
     container_name: srb-postgresql
     restart: always
     shm_size: 128mb
